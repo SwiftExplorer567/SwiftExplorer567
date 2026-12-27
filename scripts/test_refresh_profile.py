@@ -26,12 +26,13 @@ class TestProfileRefresh(unittest.TestCase):
     def setUp(self):
         self.original = FIXTURE
 
-    def test_native_markdown(self):
+    def test_only_local_images(self):
         validate(README.read_text(encoding="utf-8"))
-        self.assertIn("## Developer card", README.read_text(encoding="utf-8"))
+        validate(self.original + '\n<img src="assets/header-light.svg" alt="HasanJWS">')
+        self.assertRaises(ValueError, validate, self.original + '\n<img src="https://example.com/card.svg">')
+        self.assertRaises(ValueError, validate, self.original + '\n<img src="assets/missing.svg">')
         self.assertRaises(ValueError, validate, self.original + "\n![image](foo.svg)")
         self.assertRaises(ValueError, validate, self.original + "\n<img src=\"foo.svg\">")
-        self.assertRaises(ValueError, validate, self.original + "\n<picture></picture>")
 
     def test_safe_metadata(self):
         output = listening_block({"username":"HASANJWS","track":{"title":"<img src=x> @other\n **bad** [x](url) |", "artist":"A & B","nowPlaying":True}})
@@ -62,7 +63,7 @@ class TestProfileRefresh(unittest.TestCase):
             {"public_repos":21},{"total_count":72,"incomplete_results":False},
             {"total_count":45,"incomplete_results":False}
         ]):
-            self.assertIn("| 21 | 72 | 45 |", activity_block())
+            self.assertIn("21 public repositories · 72 pull requests · 45 issues opened", activity_block())
         with patch("scripts.refresh_profile.request_json",return_value={"total_count":100,"incomplete_results":True}):
             with self.assertRaises(ValueError):
                 search_count("pr")
