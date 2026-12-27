@@ -59,12 +59,12 @@ def listening_block(data: dict) -> str:
         raise ValueError("Missing track")
     track = data["track"]
     if track is None:
-        text = "No recent tracks"
+        text = "<p>No recent tracks</p>"
     elif isinstance(track, dict):
-        text = f"**{safe_text(track.get('title'))}** · {safe_text(track.get('artist'), 120)}"
+        text = f"<p><strong>{safe_text(track.get('title'))}</strong><br>{safe_text(track.get('artist'), 120)}</p>"
     else:
         raise ValueError("Incorrect track format")
-    return f"> **Latest listen** — {text}\n>\n> [Listening history on Last.fm]({PROFILE_URL})"
+    return f'      {text}\n      <p><a href="{PROFILE_URL}">Listening history ↗</a></p>'
 
 
 def get_count(data: dict, key: str) -> int:
@@ -87,9 +87,18 @@ def activity_block() -> str:
     prs = search_count("pr")
     issues = search_count("issue")
     return (
-        "| Public repositories | Pull requests | Issues opened |\n"
-        "| :---: | :---: | :---: |\n"
-        f"| {repos:,} | {prs:,} | {issues:,} |"
+        '<table width="100%">\n'
+        '  <tr>\n'
+        '    <th width="33%" align="center">Public repositories</th>\n'
+        '    <th width="33%" align="center">Pull requests</th>\n'
+        '    <th width="34%" align="center">Issues opened</th>\n'
+        '  </tr>\n'
+        '  <tr>\n'
+        f'    <td align="center"><strong>{repos:,}</strong></td>\n'
+        f'    <td align="center"><strong>{prs:,}</strong></td>\n'
+        f'    <td align="center"><strong>{issues:,}</strong></td>\n'
+        '  </tr>\n'
+        '</table>'
     )
 
 
@@ -98,8 +107,11 @@ def replace_block(readme: str, name: str, block: str) -> str:
     if readme.count(start) != 1 or readme.count(end) != 1:
         raise ValueError(f"Invalid {name} markers")
     left, remaining = readme.split(start)
-    _, right = remaining.split(end)
-    return f"{left}{start}\n{block}\n{end}{right}"
+    previous, right = remaining.split(end)
+    indentation = previous.rsplit("\n", 1)[-1]
+    if indentation.strip():
+        raise ValueError(f"Invalid {name} end marker placement")
+    return f"{left}{start}\n{block}\n{indentation}{end}{right}"
 
 
 def validate(readme: str) -> None:
