@@ -17,7 +17,6 @@ README = ROOT / "README.md"
 LOGIN = "SwiftExplorer567"
 LASTFM = "hasanjws"
 LASTFM_URL = "https://lastfm-card-api.vercel.app/?format=json"
-PROFILE_URL = "https://www.last.fm/user/HasanJWS"
 GITHUB_URL = "https://api.github.com"
 
 
@@ -64,7 +63,7 @@ def listening_block(data: dict) -> str:
         text = f"**{safe_text(track.get('title'))}** · {safe_text(track.get('artist'), 120)}"
     else:
         raise ValueError("Incorrect track format")
-    return f"> **Latest listen** — {text}\n>\n> [Listening history on Last.fm]({PROFILE_URL})"
+    return f"Latest listen: {text}"
 
 
 def get_count(data: dict, key: str) -> int:
@@ -87,9 +86,8 @@ def activity_block() -> str:
     prs = search_count("pr")
     issues = search_count("issue")
     return (
-        "| Public repositories | Pull requests | Issues opened |\n"
-        "| :---: | :---: | :---: |\n"
-        f"| {repos:,} | {prs:,} | {issues:,} |"
+        f"<sub>{repos:,} public repositories · {prs:,} pull requests · "
+        f"{issues:,} issues opened</sub>"
     )
 
 
@@ -105,8 +103,14 @@ def replace_block(readme: str, name: str, block: str) -> str:
 def validate(readme: str) -> None:
     for name in ("listening", "activity"):
         replace_block(readme, name, "test")
-    if re.search(r"<\s*(?:img|picture|svg)\b|!\[[^\]]*\]\(", readme, re.IGNORECASE):
-        raise ValueError("Profile must remain native Markdown without image cards")
+    if re.search(r"<\s*svg\b|!\[", readme, re.IGNORECASE):
+        raise ValueError("Use an <img> tag with a file from assets/ for images")
+    for tag in re.findall(r"<\s*(?:img|source)\b[^>]*>", readme, re.IGNORECASE):
+        paths = re.findall(r'\b(?:src|srcset)="([^"]*)"', tag, re.IGNORECASE)
+        if len(paths) != 1 or not re.fullmatch(r"assets/(?:[\w-]+/)?[\w-]+\.(?:svg|gif)", paths[0]):
+            raise ValueError("Images must be SVG or GIF files in assets/")
+        if not (ROOT / paths[0]).is_file():
+            raise ValueError(f"Missing image {paths[0]}")
 
 
 def refresh(readme: str) -> tuple[str, int]:

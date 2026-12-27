@@ -1,8 +1,12 @@
 # Native GitHub profile
 
-The profile README uses ordinary Markdown. A developer card contains the current
-project, the latest listen from Last.fm, and public GitHub counts. It uses no
-SVG or embedded image card; GitHub handles mobile and theme rendering natively.
+The profile README uses Markdown plus a static SVG header, project cards in
+`assets/cards/`, and icons in `assets/icons/`. Each card is an animated GIF with
+light and dark versions. Visitors who ask their system for reduced motion get the
+matching static SVG instead. Card text is part of the image, so a changed
+description needs a new card and new alt text. The latest listen and public
+GitHub counts stay as text. Validation rejects any image that is not an SVG or
+GIF file in `assets/`.
 
 ## Refreshing the profile
 
