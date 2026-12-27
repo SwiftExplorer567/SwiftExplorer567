@@ -1,23 +1,31 @@
-<h2 align="left">
-  Hi, I'm SwiftExplorer567
-  <img src="https://hits.sh/github.com/SwiftExplorer567.svg?label=views&amp;style=flat&amp;color=007ec6&amp;labelColor=2e343b" alt="Profile views" />
-</h2>
+# HasanJWS
 
-<p align="center">
-  <a href="https://v0.hasanjws.com" target="_blank"><img src="./assets/v0-visualizer-button.svg" width="220" alt="Open V0 Visualizer" /></a>
-  <a href="https://v0.hasanjws.com/user/hasanjws" target="_blank"><img src="https://lastfm-card-api.vercel.app" width="460" alt="Last.fm Now Playing" /></a>
-</p>
+Independent developer building music tools, browser extensions, and self-hosted software.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SwiftExplorer567/SwiftExplorer567/profile-assets/profile-summary-card-output/github_dark/0-profile-details.svg" width="100%" />
-</p>
+[Website](https://hasanjws.com) · [V0 Visualizer](https://v0visualizer.com) · [Last.fm](https://www.last.fm/user/HasanJWS)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SwiftExplorer567/SwiftExplorer567/profile-assets/profile-summary-card-output/github_dark/3-stats.svg" width="48%" />
-  <img src="https://raw.githubusercontent.com/SwiftExplorer567/SwiftExplorer567/profile-assets/profile-summary-card-output/github_dark/4-productive-time.svg" width="48%" />
-</p>
+## Developer card
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/SwiftExplorer567/SwiftExplorer567/profile-assets/profile-summary-card-output/github_dark/1-repos-per-language.svg" width="48%" />
-  <img src="https://raw.githubusercontent.com/SwiftExplorer567/SwiftExplorer567/profile-assets/profile-summary-card-output/github_dark/2-most-commit-language.svg" width="48%" />
-</p>
+**Currently building** · [V0 Visualizer](https://v0visualizer.com)
+
+<!-- listening:start -->
+> **Latest listen** — **Hepinize El Salladım** · Adamlar
+>
+> [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
+<!-- listening:end -->
+
+<!-- activity:start -->
+| Public repositories | Pull requests | Issues opened |
+| :---: | :---: | :---: |
+| 21 | 72 | 45 |
+<!-- activity:end -->
+
+<sub>Listening and public GitHub activity are refreshed periodically.</sub>
+
+## Selected projects
+
+- **[V0 Visualizer](https://v0visualizer.com)** — Music analytics, listening rooms, and discovery built around Last.fm.
+- **[Observer](https://addons.mozilla.org/addon/observer/)** — Browser activity and watch time tracking.
+- **[Who Added This?!](https://github.com/V0-Visualizer/who-added-this)** — Find and manage tracks across Spotify playlists.
+- **[Modern Waveform](https://github.com/V0-Visualizer/modern-waveform)** — An audio waveform visualization for Spicetify.
+- **[BongoCat AutoClaim](https://github.com/SwiftExplorer567/BongoCat-AutoClaim)** — Bongo Cat automation.
