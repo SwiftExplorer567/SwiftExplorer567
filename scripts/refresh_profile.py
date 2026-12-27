@@ -107,8 +107,8 @@ def validate(readme: str) -> None:
         raise ValueError("Use an <img> tag with a file from assets/ for images")
     for tag in re.findall(r"<\s*(?:img|source)\b[^>]*>", readme, re.IGNORECASE):
         paths = re.findall(r'\b(?:src|srcset)="([^"]*)"', tag, re.IGNORECASE)
-        if len(paths) != 1 or not re.fullmatch(r"assets/(?:[\w-]+/)?[\w-]+\.svg", paths[0]):
-            raise ValueError("Images must be SVG files in assets/")
+        if len(paths) != 1 or not re.fullmatch(r"assets/(?:[\w-]+/)?[\w-]+\.(?:svg|gif)", paths[0]):
+            raise ValueError("Images must be SVG or GIF files in assets/")
         if not (ROOT / paths[0]).is_file():
             raise ValueError(f"Missing image {paths[0]}")
 

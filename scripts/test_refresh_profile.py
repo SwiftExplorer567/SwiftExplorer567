@@ -31,6 +31,8 @@ class TestProfileRefresh(unittest.TestCase):
         validate(self.original + '\n<img src="assets/icons/react.svg" alt="HasanJWS">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="https://example.com/card.svg">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="assets/missing.svg">')
+        validate(self.original + '\n<img src="assets/cards/observer-dark.gif" alt="Observer">')
+        self.assertRaises(ValueError, validate, self.original + '\n<img src="https://example.com/card.gif">')
         self.assertRaises(ValueError, validate, self.original + "\n![image](foo.svg)")
         self.assertRaises(ValueError, validate, self.original + "\n<img src=\"foo.svg\">")
 
