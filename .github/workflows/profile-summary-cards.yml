@@ -1,77 +1,59 @@
-name: Refresh GitHub profile cards
+name: Refresh native GitHub profile
 
 on:
   schedule:
-    - cron: '17 3 * * *' # Daily at 03:17 UTC (06:17 Türkiye)
+    - cron: '17 */3 * * *'
   workflow_dispatch:
-  push:
-    branches: [master]
+  pull_request:
     paths:
+      - README.md
       - .github/workflows/profile-summary-cards.yml
-      - scripts/validate_profile_cards.py
+      - scripts/refresh_profile.py
+      - scripts/test_refresh_profile.py
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: github-profile-summary-cards
+  group: native-github-profile-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  refresh:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: Checkout default branch (source only)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Validate native README and refresh behavior
+        run: |
+          python3 scripts/refresh_profile.py --check
+          python3 -m unittest scripts.test_refresh_profile
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           ref: master
-
-      - name: Checkout asset branch separately (publish target)
-        uses: actions/checkout@v4
-        with:
-          ref: profile-assets
-          path: .profile-assets-checkout
-
-      - name: Check for a read-only GitHub API token
-        env:
-          PROFILE_API_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GH_STATS_TOKEN }}
-        run: |
-          if [ -z "$PROFILE_API_TOKEN" ]; then
-            echo "::error::Create an Actions secret named SUMMARY_GITHUB_TOKEN (fine-grained PAT with public-repo read access). GH_STATS_TOKEN is also supported."
-            exit 1
-          fi
-
-      - name: Generate dark profile cards
-        # Pinned upstream release: review its code before changing this SHA.
-        uses: vn7n24fzkq/github-profile-summary-cards@09ba4dde3f9b05828cb99553561db3f4ff07703f
-        env:
-          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GH_STATS_TOKEN }}
-        with:
-          USERNAME: SwiftExplorer567
-          UTC_OFFSET: '3'
-          THEME: github_dark
-          AUTO_PUSH: false
-
-      - name: Validate generated SVGs and README asset links
-        run: python3 scripts/validate_profile_cards.py
-
-      - name: Commit changed SVGs on profile-assets branch only
+      - name: Refresh native Markdown data
+        run: python3 scripts/refresh_profile.py
+      - name: Publish only changed README content
         shell: bash
         run: |
           set -euo pipefail
-          output="profile-summary-card-output/github_dark"
-          target=".profile-assets-checkout/$output"
-          mkdir -p "$target"
-          cp "$output"/*.svg "$target/"
-
-          git -C .profile-assets-checkout add -- "$output"/*.svg
-          if git -C .profile-assets-checkout diff --cached --quiet; then
-            echo "No SVG changes. Skipping commit."
+          git add -- README.md
+          if git diff --cached --quiet; then
+            echo "No profile changes. Skipping commit."
             exit 0
           fi
-
-          git -C .profile-assets-checkout config user.name "github-actions[bot]"
-          git -C .profile-assets-checkout config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C .profile-assets-checkout commit -m "chore: refresh cached GitHub profile cards"
-          git -C .profile-assets-checkout push origin HEAD:profile-assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh profile activity"
+          git push origin HEAD:master

@@ -1,48 +1,31 @@
-# Cached GitHub profile summary cards
+# Native GitHub profile
 
-Profile cards are generated once per day by GitHub Actions and served as static
-SVGs from the **`profile-assets` branch**. The public README on `master`
-references them with `raw.githubusercontent.com` URLs, so its images remain
-available independently of the upstream Vercel card API.
+The profile README uses ordinary Markdown. A developer card contains the current
+project, the latest listen from Last.fm, and public GitHub counts. It uses no
+SVG or embedded image card; GitHub handles mobile and theme rendering natively.
 
-## How it works
+## Refreshing the profile
 
-1. The workflow on `master` starts on the daily schedule or on manual dispatch.
-2. GitHub Actions checks out `master` for source code and `profile-assets` in
-   a separate working directory as the only publish target.
-3. The pinned upstream card generator creates five SVGs in `github_dark` using
-   UTC+3. It has `AUTO_PUSH: false`.
-4. `scripts/validate_profile_cards.py` checks that every card is valid SVG,
-   contains no known error text, and is linked from the README.
-5. Only the five SVGs are copied into the asset-branch checkout. The workflow
-   commits and pushes to **`profile-assets` only if a card actually changed**.
-   It never pushes to `master`.
+The workflow **Refresh native GitHub profile** validates the README and runs
+unit tests on PRs. Every three hours (and on manual dispatch on master) it
+refreshes only the two marked blocks, commits only changed README content
+using the repository-scoped GitHub Actions token, and pushes without force.
+This necessarily updates the default branch because GitHub cannot embed
+dynamically generated Markdown text from an asset branch.
 
-Daily refresh is scheduled for **03:17 UTC** (06:17 Türkiye time).
-The README's images may be temporarily cached by GitHub's image proxy.
+The Last.fm metadata comes from the owner's public card API at
+https://lastfm-card-api.vercel.app/?format=json, which must have its JSON mode
+deployed before the music refresh can succeed. No Last.fm key is stored here.
+The public GitHub REST API supplies public repository, pull request, and
+issue counts without a personal access token. No private stats are fetched.
 
-## Secrets and permissions
+If a provider gives an error, a partial result, or an unexpected format,
+its previous valid block remains. If both fail, the workflow reports failure.
+Track metadata is escaped to prevent Markdown injection. Tests are offline.
 
-The workflow reads statistics with `SUMMARY_GITHUB_TOKEN`, falling back to
-`GH_STATS_TOKEN` if set. Store one of these as a repository Actions secret
-(Settings → Secrets and variables → Actions). A fine-grained PAT with public
-repository read-only access is sufficient for public statistics. Never commit a
-PAT to the repository.
+## Rollback
 
-The workflow's built-in `GITHUB_TOKEN` has `contents: write` only to commit the
-SVG assets to `profile-assets`. This bot is the author of asset commits,
-not the profile owner. These commits do not add noise to the `master` history.
-
-To refresh manually, open **Actions → Refresh GitHub profile cards → Run workflow**
-and choose the `master` branch. To inspect results, check:
-`https://github.com/SwiftExplorer567/SwiftExplorer567/tree/profile-assets/profile-summary-card-output/github_dark`.
-
-## Migration and recovery
-
-The `profile-assets` branch was seeded from the last successful static card
-generation *before* the README links were changed. This prevents broken images
-during the migration. If a refresh fails, the existing assets remain intact.
-Deleting `profile-assets` will break the README images; preserve the branch.
-
-To include private-repository statistics, the API token would need additional
-explicit read access. The default workflow does not request it.
+The historical profile-assets branch and old commits are preserved for rollback.
+The old five-SVG workflow and validator are no longer used. The existing
+SUMMARY_GITHUB_TOKEN and GH_STATS_TOKEN secrets are no longer required by
+this workflow; no secret is deleted automatically.
