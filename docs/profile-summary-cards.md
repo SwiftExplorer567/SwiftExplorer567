@@ -1,6 +1,6 @@
 # Native GitHub profile
 
-The profile README uses Markdown plus static SVG project cards in `assets/cards/`
+The profile README uses Markdown plus a static SVG header, project cards in `assets/cards/`
 and icons in `assets/icons/`. Cards have light and dark versions, and GitHub picks
 the one that matches the visitor's theme. Card text is part of the image, so a
 changed description needs a new card and new alt text. The latest listen and public GitHub counts stay as

@@ -63,7 +63,7 @@ def listening_block(data: dict) -> str:
         text = f"**{safe_text(track.get('title'))}** · {safe_text(track.get('artist'), 120)}"
     else:
         raise ValueError("Incorrect track format")
-    return text
+    return f"Latest listen: {text}"
 
 
 def get_count(data: dict, key: str) -> int:

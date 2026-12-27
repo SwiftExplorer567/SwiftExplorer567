@@ -28,7 +28,7 @@ class TestProfileRefresh(unittest.TestCase):
 
     def test_only_local_images(self):
         validate(README.read_text(encoding="utf-8"))
-        validate(self.original + '\n<img src="assets/icons/website.svg" alt="HasanJWS">')
+        validate(self.original + '\n<img src="assets/icons/react.svg" alt="HasanJWS">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="https://example.com/card.svg">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="assets/missing.svg">')
         self.assertRaises(ValueError, validate, self.original + "\n![image](foo.svg)")
