@@ -1,6 +1,6 @@
 # Native GitHub profile
 
-The profile README uses ordinary Markdown. A developer card contains the current
+The profile README uses native Markdown and supported HTML tables. A syntax-highlighted developer card contains the current
 project, the latest listen from Last.fm, and public GitHub counts. It uses no
 SVG or embedded image card; GitHub handles mobile and theme rendering natively.
 
@@ -21,7 +21,7 @@ issue counts without a personal access token. No private stats are fetched.
 
 If a provider gives an error, a partial result, or an unexpected format,
 its previous valid block remains. If both fail, the workflow reports failure.
-Track metadata is escaped to prevent Markdown injection. Tests are offline.
+Track metadata is normalized and encoded as JavaScript string literals inside a fenced code block, so no track content can escape the card. Tests are offline.
 
 ## Rollback
 
