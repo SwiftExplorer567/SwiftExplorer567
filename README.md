@@ -9,7 +9,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 **Currently building** · [V0 Visualizer](https://v0visualizer.com)
 
 <!-- listening:start -->
-> **Latest listen** — **Hepinize El Salladım** · Adamlar
+> **Latest listen** — **Yerlerde** · son feci bisiklet
 >
 > [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
 <!-- listening:end -->
@@ -17,7 +17,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 <!-- activity:start -->
 | Public repositories | Pull requests | Issues opened |
 | :---: | :---: | :---: |
-| 21 | 74 | 45 |
+| 21 | 75 | 45 |
 <!-- activity:end -->
 
 <sub>Listening and public GitHub activity are refreshed periodically.</sub>
