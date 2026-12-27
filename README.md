@@ -1,110 +1,60 @@
-<h1 align="center">HasanJWS</h1>
-<p align="center">
-  <strong>Independent developer</strong><br>
-  Music technology · Browser extensions · Self-hosted software
-</p>
-<p align="center">
-  <a href="https://hasanjws.com">Website</a> &nbsp;·&nbsp;
-  <a href="https://v0visualizer.com">V0 Visualizer</a> &nbsp;·&nbsp;
-  <a href="https://www.last.fm/user/HasanJWS">Last.fm</a> &nbsp;·&nbsp;
-  <a href="https://github.com/SwiftExplorer567?tab=repositories">Repositories</a>
-</p>
+# Hasan Petek
 
-## Developer card
+I build music apps, browser extensions and tools for everyday use. I also run the services behind my projects on my own homelab.
+
+[Website](https://hasanjws.com) · [Last.fm](https://www.last.fm/user/HasanJWS) · [Repositories](https://github.com/SwiftExplorer567?tab=repositories)
 
 <!-- listening:start -->
-```javascript
-const developer = {
-  handle: "HasanJWS",
-  building: "V0 Visualizer",
-  interests: ["Music tech", "Browser tools", "Self-hosting"],
-  latestListen: {
-    track: "Hepinize El Salladım",
-    artist: "Adamlar",
-  },
-};
+```text
++--[ HASANJWS ]------------------------
+|
+|  Building  : V0 Visualizer
+|  Interests : Music, code, homelab
+|
++--[ LAST.FM / LAST PLAYED ]-----------
+|  > Hepinize El Salladım
+|    Adamlar
++--------------------------------------
 ```
 <!-- listening:end -->
 
-<p align="right"><sub>🎧 <a href="https://www.last.fm/user/HasanJWS">Last.fm listening history</a> · Refreshed periodically</sub></p>
+<sub>Listening data from <a href="https://www.last.fm/user/HasanJWS">Last.fm</a> · Updated every three hours</sub>
 
-## Featured project
+## 01 / V0 Visualizer
 
-<table width="100%">
-  <tr>
-    <td valign="top">
-      <h3>V0 Visualizer</h3>
-      <p>A music statistics and discovery app built around Last.fm. Explore listening insights, join live listening rooms, and build music-inspired collections.</p>
-      <p><a href="https://v0visualizer.com">Explore V0 Visualizer ↗</a> &nbsp;·&nbsp; <a href="https://github.com/V0-Visualizer/V0-Visualizer-App">Desktop app ↗</a></p>
-      <sub>WEB · DESKTOP · MUSIC DISCOVERY</sub>
-    </td>
-  </tr>
-</table>
+**[v0visualizer.com](https://v0visualizer.com)**
 
-## Open-source activity
+My main project. V0 turns Last.fm listening history into statistics, visualizations and discovery tools. It also has live listening rooms, music collections and desktop apps for Windows and macOS.
+
+`Music analytics` `Listening rooms` `Web & desktop`
+
+[Visit the app](https://v0visualizer.com) · [Desktop app](https://github.com/V0-Visualizer/V0-Visualizer-App)
+
+## 02 / Other projects
+
+| Project | Description |
+| :-- | :-- |
+| [Observer](https://addons.mozilla.org/addon/observer/) | Tracks watch time and browser activity. |
+| [Who Added This?!](https://github.com/V0-Visualizer/who-added-this) | Finds tracks across Spotify playlists and manages duplicates. |
+| [Modern Waveform](https://github.com/V0-Visualizer/modern-waveform) | Adds an audio waveform to Spotify. |
+| [BongoCat AutoClaim](https://github.com/SwiftExplorer567/BongoCat-AutoClaim) | Automatically claims Bongo Cat chests. |
+| [Last.fm Card API](https://github.com/SwiftExplorer567/lastfm-card-api) | Exposes recent listening metadata for integrations. |
+| [Last.fm Integrity Scanner](https://github.com/SwiftExplorer567/lastfm-integrity-scanner) | Finds unusual patterns in scrobble histories. |
+
+## 03 / Tech stack
+
+```text
+ web ........ TypeScript / React / Next.js
+ backend .... Node.js / Go / PostgreSQL
+ desktop .... Rust / Tauri
+ homelab .... Docker / Linux / macOS
+ ci/cd ...... GitHub Actions
+```
+
+## 04 / GitHub
 
 <!-- activity:start -->
-<table width="100%">
-  <tr>
-    <th width="33%" align="center">Public repositories</th>
-    <th width="33%" align="center">Pull requests</th>
-    <th width="34%" align="center">Issues opened</th>
-  </tr>
-  <tr>
-    <td align="center"><strong>21</strong></td>
-    <td align="center"><strong>75</strong></td>
-    <td align="center"><strong>45</strong></td>
-  </tr>
-</table>
+**21** public repositories · **75** pull requests · **45** issues opened
 <!-- activity:end -->
 
-<p align="right"><sub>Public GitHub statistics · Refreshed every three hours</sub></p>
-
-## Selected projects
-
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <strong><a href="https://addons.mozilla.org/addon/observer/">Observer</a></strong><br>
-      <sub>BROWSER EXTENSION</sub>
-      <p>Track watching time and browser activity across supported platforms.</p>
-    </td>
-    <td width="50%" valign="top">
-      <strong><a href="https://github.com/V0-Visualizer/who-added-this">Who Added This?!</a></strong><br>
-      <sub>SPICETIFY EXTENSION</sub>
-      <p>Find which Spotify playlists contain a track and manage duplicates.</p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <strong><a href="https://github.com/V0-Visualizer/modern-waveform">Modern Waveform</a></strong><br>
-      <sub>SPICETIFY EXTENSION</sub>
-      <p>Visualize a track's waveform right inside Spotify.</p>
-    </td>
-    <td valign="top">
-      <strong><a href="https://github.com/SwiftExplorer567/BongoCat-AutoClaim">BongoCat AutoClaim</a></strong><br>
-      <sub>WINDOWS TOOL</sub>
-      <p>Automatically claim Bongo Cat chests.</p>
-    </td>
-  </tr>
-  <tr>
-    <td valign="top">
-      <strong><a href="https://github.com/SwiftExplorer567/lastfm-card-api">Last.fm Card API</a></strong><br>
-      <sub>MUSIC API</sub>
-      <p>Latest listening metadata for profiles and integrations.</p>
-    </td>
-    <td valign="top">
-      <strong><a href="https://github.com/SwiftExplorer567/lastfm-integrity-scanner">Last.fm Integrity Scanner</a></strong><br>
-      <sub>DEVELOPER TOOL</sub>
-      <p>Analyze scrobble histories and identify unusual listening patterns.</p>
-    </td>
-  </tr>
-</table>
-
-## Tools I work with
-
-**Frontend** · `TypeScript` `React` `Next.js`
-
-**Backend & desktop** · `Node.js` `Go` `Rust`
-
-**Infrastructure** · `PostgreSQL` `Docker` `GitHub Actions`
+<sub>Public GitHub activity · Updated every three hours</sub>

@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+import textwrap
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -36,16 +37,15 @@ def request_json(url: str) -> dict:
     return result
 
 
-def safe_js_string(value: str, limit: int = 160) -> str:
-    """Return a JavaScript literal for metadata inside a fenced code block."""
+def safe_track_text(value: str, limit: int = 160) -> str:
+    """Normalize untrusted metadata before displaying it as literal text."""
     if not isinstance(value, str):
         raise ValueError("Expected text")
     value = "".join(" " if unicodedata.category(c) in {"Cc", "Cf", "Cs"} else c for c in value)
     value = " ".join(value.split())
     if not value:
         raise ValueError("Empty text")
-    value = value[: limit - 1] + "…" if len(value) > limit else value
-    return json.dumps(value, ensure_ascii=False).replace("<", chr(92) + "u003c").replace(">", chr(92) + "u003e")
+    return value[: limit - 1] + "…" if len(value) > limit else value
 
 
 def listening_block(data: dict) -> str:
@@ -56,22 +56,30 @@ def listening_block(data: dict) -> str:
         raise ValueError("Missing track")
     track = data["track"]
     if track is None:
-        listen = "  latestListen: null,"
+        lines = ["|  No recent tracks"]
     elif isinstance(track, dict):
-        title = safe_js_string(track.get("title"))
-        artist = safe_js_string(track.get("artist"), 120)
-        listen = f"  latestListen: {{\n    track: {title},\n    artist: {artist},\n  }},"
+        title = safe_track_text(track.get("title"))
+        artist = safe_track_text(track.get("artist"), 120)
+        # Every line carries a fixed prefix, so metadata cannot close the fence.
+        lines = []
+        for index, line in enumerate(textwrap.wrap(title, width=33)):
+            lines.append(("|  > " if index == 0 else "|    ") + line)
+        lines.extend("|    " + line for line in textwrap.wrap(artist, width=33))
     else:
         raise ValueError("Incorrect track format")
     fence = chr(96) * 3
-    return (
-        fence + 'javascript\n'
-        'const developer = {\n'
-        '  handle: "HasanJWS",\n'
-        '  building: "V0 Visualizer",\n'
-        '  interests: ["Music tech", "Browser tools", "Self-hosting"],\n'
-        + listen + '\n};\n' + fence
-    )
+    return "\n".join([
+        fence + "text",
+        "+--[ HASANJWS ]------------------------",
+        "|",
+        "|  Building  : V0 Visualizer",
+        "|  Interests : Music, code, homelab",
+        "|",
+        "+--[ LAST.FM / LAST PLAYED ]-----------",
+        *lines,
+        "+--------------------------------------",
+        fence,
+    ])
 
 
 def get_count(data: dict, key: str) -> int:
@@ -93,20 +101,7 @@ def activity_block() -> str:
     repos = get_count(request_json(f"{GITHUB_URL}/users/{LOGIN}"), "public_repos")
     prs = search_count("pr")
     issues = search_count("issue")
-    return (
-        '<table width="100%">\n'
-        '  <tr>\n'
-        '    <th width="33%" align="center">Public repositories</th>\n'
-        '    <th width="33%" align="center">Pull requests</th>\n'
-        '    <th width="34%" align="center">Issues opened</th>\n'
-        '  </tr>\n'
-        '  <tr>\n'
-        f'    <td align="center"><strong>{repos:,}</strong></td>\n'
-        f'    <td align="center"><strong>{prs:,}</strong></td>\n'
-        f'    <td align="center"><strong>{issues:,}</strong></td>\n'
-        '  </tr>\n'
-        '</table>'
-    )
+    return f"**{repos:,}** public repositories · **{prs:,}** pull requests · **{issues:,}** issues opened"
 
 
 def replace_block(readme: str, name: str, block: str) -> str:

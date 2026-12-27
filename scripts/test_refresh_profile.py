@@ -30,7 +30,7 @@ class TestProfileRefresh(unittest.TestCase):
 
     def test_native_markdown(self):
         validate(README.read_text(encoding="utf-8"))
-        self.assertIn("## Developer card", README.read_text(encoding="utf-8"))
+        self.assertIn("+--[ HASANJWS ]", README.read_text(encoding="utf-8"))
         self.assertRaises(ValueError, validate, self.original + "\n![image](foo.svg)")
         self.assertRaises(ValueError, validate, self.original + "\n<img src=\"foo.svg\">")
         self.assertRaises(ValueError, validate, self.original + "\n<picture></picture>")
@@ -39,17 +39,21 @@ class TestProfileRefresh(unittest.TestCase):
         fence = chr(96) * 3
         title = '<img src=x> @other\n' + fence + '\n **bad** [x](url) | "quote"'
         output = listening_block({"username":"HASANJWS","track":{"title":title,"artist":"A & B","nowPlaying":True}})
-        self.assertNotIn("<img", output)
-        self.assertIn(chr(92) + "u003cimg", output)
-        self.assertIn('artist: "A & B"', output)
-        self.assertIn("const developer", output)
-        self.assertIn("latestListen", output)
+        self.assertIn("|  > <img src=x> @other", output)
+        self.assertIn("|    A & B", output)
+        self.assertIn("+--[ HASANJWS ]", output)
+        self.assertIn("LAST.FM / LAST PLAYED", output)
         self.assertNotIn("Now playing", output)
         self.assertEqual(sum(line.startswith(fence) for line in output.splitlines()), 2)
         validate(replace_block(self.original, "listening", output))
 
+    def test_long_track_wraps(self):
+        output = listening_block({"username":"hasanjws","track":{"title":"X" * 150,"artist":"A" * 110}})
+        self.assertTrue(all(len(line) <= 40 for line in output.splitlines()))
+        self.assertTrue(all(line.startswith("|") for line in output.splitlines()[7:-2]))
+
     def test_no_recent_tracks(self):
-        self.assertIn("latestListen: null", listening_block({"username":"hasanjws","track":None}))
+        self.assertIn("No recent tracks", listening_block({"username":"hasanjws","track":None}))
         for invalid in ({}, {"username":"other","track":None}, {"username":"hasanjws"}, {"username":"hasanjws","track":{"title":"","artist":"A"}}):
             with self.assertRaises(ValueError):
                 listening_block(invalid)
@@ -67,9 +71,9 @@ class TestProfileRefresh(unittest.TestCase):
         track = {"username":"hasanjws","track":{"title":"A <song>","artist":"An artist"}}
         updated = replace_block(original, "listening", listening_block(track))
         self.assertIn("\n<!-- listening:end -->", updated)
-        self.assertIn("track: \"A " + chr(92) + "u003csong" + chr(92) + "u003e\"", updated)
-        self.assertIn("artist: \"An artist\"", updated)
-        self.assertIn("## Selected projects", updated)
+        self.assertIn("|  > A <song>", updated)
+        self.assertIn("|    An artist", updated)
+        self.assertIn("## 02 / Other projects", updated)
         validate(updated)
         self.assertEqual(updated, replace_block(updated, "listening", listening_block(track)))
 
@@ -79,9 +83,9 @@ class TestProfileRefresh(unittest.TestCase):
             {"total_count":45,"incomplete_results":False}
         ]):
             rendered = activity_block()
-            self.assertIn("<strong>21</strong>", rendered)
-            self.assertIn("<strong>72</strong>", rendered)
-            self.assertIn("<strong>45</strong>", rendered)
+            self.assertIn("**21**", rendered)
+            self.assertIn("**72**", rendered)
+            self.assertIn("**45**", rendered)
         with patch("scripts.refresh_profile.request_json",return_value={"total_count":100,"incomplete_results":True}):
             with self.assertRaises(ValueError):
                 search_count("pr")
