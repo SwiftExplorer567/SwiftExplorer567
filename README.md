@@ -12,23 +12,36 @@
 
 ## Developer card
 
+<!-- listening:start -->
+```javascript
+const developer = {
+  handle: "HasanJWS",
+  building: "V0 Visualizer",
+  interests: ["Music tech", "Browser tools", "Self-hosting"],
+  latestListen: {
+    track: "Hepinize El Salladım",
+    artist: "Adamlar",
+  },
+};
+```
+<!-- listening:end -->
+
+<p align="right"><sub>🎧 <a href="https://www.last.fm/user/HasanJWS">Last.fm listening history</a> · Refreshed periodically</sub></p>
+
+## Featured project
+
 <table width="100%">
   <tr>
-    <td width="55%" valign="top">
-      <h3>▸ Currently building</h3>
-      <strong><a href="https://v0visualizer.com">V0 Visualizer</a></strong>
-      <p>Music analytics, listening rooms, collections and discovery built around Last.fm.</p>
-      <sub>Web · Desktop · Music discovery</sub>
-    </td>
-    <td width="45%" valign="top">
-      <h3>🎧 Latest listen</h3>
-      <!-- listening:start -->
-      <p><strong>Hepinize El Salladım</strong><br>Adamlar</p>
-      <p><a href="https://www.last.fm/user/HasanJWS">Listening history ↗</a></p>
-      <!-- listening:end -->
+    <td valign="top">
+      <h3>V0 Visualizer</h3>
+      <p>A music statistics and discovery app built around Last.fm. Explore listening insights, join live listening rooms, and build music-inspired collections.</p>
+      <p><a href="https://v0visualizer.com">Explore V0 Visualizer ↗</a> &nbsp;·&nbsp; <a href="https://github.com/V0-Visualizer/V0-Visualizer-App">Desktop app ↗</a></p>
+      <sub>WEB · DESKTOP · MUSIC DISCOVERY</sub>
     </td>
   </tr>
 </table>
+
+## Open-source activity
 
 <!-- activity:start -->
 <table width="100%">
@@ -39,13 +52,13 @@
   </tr>
   <tr>
     <td align="center"><strong>21</strong></td>
-    <td align="center"><strong>74</strong></td>
+    <td align="center"><strong>75</strong></td>
     <td align="center"><strong>45</strong></td>
   </tr>
 </table>
 <!-- activity:end -->
 
-<p align="right"><sub>Listening and public activity refresh every three hours.</sub></p>
+<p align="right"><sub>Public GitHub statistics · Refreshed every three hours</sub></p>
 
 ## Selected projects
 
@@ -90,4 +103,8 @@
 
 ## Tools I work with
 
-<code>TypeScript</code> <code>JavaScript</code> <code>Go</code> <code>Rust</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Docker</code>
+**Frontend** · `TypeScript` `React` `Next.js`
+
+**Backend & desktop** · `Node.js` `Go` `Rust`
+
+**Infrastructure** · `PostgreSQL` `Docker` `GitHub Actions`

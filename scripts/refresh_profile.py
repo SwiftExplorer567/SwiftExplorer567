@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import re
 import sys
@@ -37,8 +36,8 @@ def request_json(url: str) -> dict:
     return result
 
 
-def safe_text(value: str, limit: int = 160) -> str:
-    """Render untrusted public track metadata as literal inline Markdown."""
+def safe_js_string(value: str, limit: int = 160) -> str:
+    """Return a JavaScript literal for metadata inside a fenced code block."""
     if not isinstance(value, str):
         raise ValueError("Expected text")
     value = "".join(" " if unicodedata.category(c) in {"Cc", "Cf", "Cs"} else c for c in value)
@@ -46,9 +45,7 @@ def safe_text(value: str, limit: int = 160) -> str:
     if not value:
         raise ValueError("Empty text")
     value = value[: limit - 1] + "…" if len(value) > limit else value
-    # Escape each character in one pass so HTML entities do not get double escaped.
-    markup = set("\\*_[]()|~!@#:" + chr(96))
-    return "".join(f"&#{ord(c)};" if c in markup else html.escape(c, quote=True) for c in value)
+    return json.dumps(value, ensure_ascii=False).replace("<", chr(92) + "u003c").replace(">", chr(92) + "u003e")
 
 
 def listening_block(data: dict) -> str:
@@ -59,12 +56,22 @@ def listening_block(data: dict) -> str:
         raise ValueError("Missing track")
     track = data["track"]
     if track is None:
-        text = "<p>No recent tracks</p>"
+        listen = "  latestListen: null,"
     elif isinstance(track, dict):
-        text = f"<p><strong>{safe_text(track.get('title'))}</strong><br>{safe_text(track.get('artist'), 120)}</p>"
+        title = safe_js_string(track.get("title"))
+        artist = safe_js_string(track.get("artist"), 120)
+        listen = f"  latestListen: {{\n    track: {title},\n    artist: {artist},\n  }},"
     else:
         raise ValueError("Incorrect track format")
-    return f'      {text}\n      <p><a href="{PROFILE_URL}">Listening history ↗</a></p>'
+    fence = chr(96) * 3
+    return (
+        fence + 'javascript\n'
+        'const developer = {\n'
+        '  handle: "HasanJWS",\n'
+        '  building: "V0 Visualizer",\n'
+        '  interests: ["Music tech", "Browser tools", "Self-hosting"],\n'
+        + listen + '\n};\n' + fence
+    )
 
 
 def get_count(data: dict, key: str) -> int:
@@ -117,7 +124,9 @@ def replace_block(readme: str, name: str, block: str) -> str:
 def validate(readme: str) -> None:
     for name in ("listening", "activity"):
         replace_block(readme, name, "test")
-    if re.search(r"<\s*(?:img|picture|svg)\b|!\[[^\]]*\]\(", readme, re.IGNORECASE):
+    fence = chr(96) * 3
+    outside_code = re.sub(r"(?ms)^" + fence + r"[^\n]*\n.*?^" + fence + r"[ \t]*$", "", readme)
+    if re.search(r"<\s*(?:img|picture|svg)\b|!\[[^\]]*\]\(", outside_code, re.IGNORECASE):
         raise ValueError("Profile must remain native Markdown without image cards")
 
 

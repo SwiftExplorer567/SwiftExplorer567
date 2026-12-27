@@ -36,17 +36,20 @@ class TestProfileRefresh(unittest.TestCase):
         self.assertRaises(ValueError, validate, self.original + "\n<picture></picture>")
 
     def test_safe_metadata(self):
-        output = listening_block({"username":"HASANJWS","track":{"title":"<img src=x> @other\n **bad** [x](url) |", "artist":"A & B","nowPlaying":True}})
+        fence = chr(96) * 3
+        title = '<img src=x> @other\n' + fence + '\n **bad** [x](url) | "quote"'
+        output = listening_block({"username":"HASANJWS","track":{"title":title,"artist":"A & B","nowPlaying":True}})
         self.assertNotIn("<img", output)
-        self.assertNotIn("@other", output)
-        self.assertNotIn("[x](url)", output)
-        self.assertIn("&lt;img", output)
-        self.assertIn("A &amp; B", output)
-        self.assertIn("<strong>", output)
+        self.assertIn(chr(92) + "u003cimg", output)
+        self.assertIn('artist: "A & B"', output)
+        self.assertIn("const developer", output)
+        self.assertIn("latestListen", output)
         self.assertNotIn("Now playing", output)
+        self.assertEqual(sum(line.startswith(fence) for line in output.splitlines()), 2)
+        validate(replace_block(self.original, "listening", output))
 
     def test_no_recent_tracks(self):
-        self.assertIn("No recent tracks", listening_block({"username":"hasanjws","track":None}))
+        self.assertIn("latestListen: null", listening_block({"username":"hasanjws","track":None}))
         for invalid in ({}, {"username":"other","track":None}, {"username":"hasanjws"}, {"username":"hasanjws","track":{"title":"","artist":"A"}}):
             with self.assertRaises(ValueError):
                 listening_block(invalid)
@@ -59,12 +62,13 @@ class TestProfileRefresh(unittest.TestCase):
         with self.assertRaises(ValueError):
             replace_block(self.original + "\n<!-- listening:start -->","listening","> invalid")
 
-    def test_native_html_block_roundtrip(self):
+    def test_native_code_block_roundtrip(self):
         original = README.read_text(encoding="utf-8")
         track = {"username":"hasanjws","track":{"title":"A <song>","artist":"An artist"}}
         updated = replace_block(original, "listening", listening_block(track))
-        self.assertIn("      <!-- listening:end -->", updated)
-        self.assertIn("<p><strong>A &lt;song&gt;</strong><br>An artist</p>", updated)
+        self.assertIn("\n<!-- listening:end -->", updated)
+        self.assertIn("track: \"A " + chr(92) + "u003csong" + chr(92) + "u003e\"", updated)
+        self.assertIn("artist: \"An artist\"", updated)
         self.assertIn("## Selected projects", updated)
         validate(updated)
         self.assertEqual(updated, replace_block(updated, "listening", listening_block(track)))
