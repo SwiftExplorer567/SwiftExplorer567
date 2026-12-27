@@ -28,7 +28,7 @@ class TestProfileRefresh(unittest.TestCase):
 
     def test_only_local_images(self):
         validate(README.read_text(encoding="utf-8"))
-        validate(self.original + '\n<img src="assets/header-light.svg" alt="HasanJWS">')
+        validate(self.original + '\n<img src="assets/icons/website.svg" alt="HasanJWS">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="https://example.com/card.svg">')
         self.assertRaises(ValueError, validate, self.original + '\n<img src="assets/missing.svg">')
         self.assertRaises(ValueError, validate, self.original + "\n![image](foo.svg)")
@@ -41,7 +41,6 @@ class TestProfileRefresh(unittest.TestCase):
         self.assertNotIn("[x](url)", output)
         self.assertIn("&lt;img", output)
         self.assertIn("A &amp; B", output)
-        self.assertIn("Latest listen", output)
         self.assertNotIn("Now playing", output)
 
     def test_no_recent_tracks(self):

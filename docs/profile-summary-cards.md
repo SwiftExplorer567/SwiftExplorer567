@@ -1,8 +1,9 @@
 # Native GitHub profile
 
-The profile README uses Markdown plus one static header image, stored as
-`assets/header-light.svg` and `assets/header-dark.svg`. GitHub picks the file that
-matches the visitor's theme. The latest listen and public GitHub counts stay as
+The profile README uses Markdown plus static SVG project cards in `assets/cards/`
+and icons in `assets/icons/`. Cards have light and dark versions, and GitHub picks
+the one that matches the visitor's theme. Card text is part of the image, so a
+changed description needs a new card and new alt text. The latest listen and public GitHub counts stay as
 text. Validation rejects any image that is not an SVG file in `assets/`.
 
 ## Refreshing the profile

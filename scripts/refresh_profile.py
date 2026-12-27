@@ -17,7 +17,6 @@ README = ROOT / "README.md"
 LOGIN = "SwiftExplorer567"
 LASTFM = "hasanjws"
 LASTFM_URL = "https://lastfm-card-api.vercel.app/?format=json"
-PROFILE_URL = "https://www.last.fm/user/HasanJWS"
 GITHUB_URL = "https://api.github.com"
 
 
@@ -64,7 +63,7 @@ def listening_block(data: dict) -> str:
         text = f"**{safe_text(track.get('title'))}** · {safe_text(track.get('artist'), 120)}"
     else:
         raise ValueError("Incorrect track format")
-    return f"> **Latest listen** — {text}\n>\n> [Listening history on Last.fm]({PROFILE_URL})"
+    return text
 
 
 def get_count(data: dict, key: str) -> int:
@@ -108,7 +107,7 @@ def validate(readme: str) -> None:
         raise ValueError("Use an <img> tag with a file from assets/ for images")
     for tag in re.findall(r"<\s*(?:img|source)\b[^>]*>", readme, re.IGNORECASE):
         paths = re.findall(r'\b(?:src|srcset)="([^"]*)"', tag, re.IGNORECASE)
-        if len(paths) != 1 or not re.fullmatch(r"assets/[\w-]+\.svg", paths[0]):
+        if len(paths) != 1 or not re.fullmatch(r"assets/(?:[\w-]+/)?[\w-]+\.svg", paths[0]):
             raise ValueError("Images must be SVG files in assets/")
         if not (ROOT / paths[0]).is_file():
             raise ValueError(f"Missing image {paths[0]}")
