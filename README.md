@@ -9,7 +9,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 **Currently building** · [V0 Visualizer](https://v0visualizer.com)
 
 <!-- listening:start -->
-> **Latest listen** — **Gonna Get Over You** · France Joli
+> **Latest listen** — **Only You** · Steve Monite
 >
 > [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
 <!-- listening:end -->
