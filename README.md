@@ -9,7 +9,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 **Currently building** · [V0 Visualizer](https://v0visualizer.com)
 
 <!-- listening:start -->
-> **Latest listen** — **Pink Blazer** · Plain Faraday
+> **Latest listen** — **Peach Pit** · Peach Pit
 >
 > [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
 <!-- listening:end -->
@@ -17,7 +17,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 <!-- activity:start -->
 | Public repositories | Pull requests | Issues opened |
 | :---: | :---: | :---: |
-| 21 | 84 | 45 |
+| 21 | 85 | 45 |
 <!-- activity:end -->
 
 <sub>Listening and public GitHub activity are refreshed periodically.</sub>
