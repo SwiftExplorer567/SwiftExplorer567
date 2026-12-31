@@ -9,7 +9,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 **Currently building** · [V0 Visualizer](https://v0visualizer.com)
 
 <!-- listening:start -->
-> **Latest listen** — **Le Jardin** · Mcbaise
+> **Latest listen** — **Mykonos** · Fleet Foxes
 >
 > [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
 <!-- listening:end -->
