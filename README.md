@@ -9,7 +9,7 @@ Independent developer building music tools, browser extensions, and self-hosted 
 **Currently building** · [V0 Visualizer](https://v0visualizer.com)
 
 <!-- listening:start -->
-> **Latest listen** — **Loser** · Tame Impala
+> **Latest listen** — **Inner Light** · Elderbrook
 >
 > [Listening history on Last.fm](https://www.last.fm/user/HasanJWS)
 <!-- listening:end -->
